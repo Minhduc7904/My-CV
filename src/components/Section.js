@@ -1,16 +1,22 @@
 import React from 'react';
 import styled from 'styled-components';
 
-const SectionContainer = styled.div`
-  margin-bottom: 7px;
+const SectionContainer = styled.section`
+  margin-bottom: 10px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
 `;
 
-const SectionTitle = styled.h3`
+const SectionTitle = styled.h2`
+  font-family: var(--serif);
   font-size: 15px;
-  margin: 0 0 4px 0;
-  color: #333;
-  border-bottom: 1px solid #ddd;
-  padding-bottom: 2px;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1px;
+  margin-bottom: 4px;
 `;
 
 const Section = ({ title, children }) => {

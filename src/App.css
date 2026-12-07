@@ -1,76 +1,46 @@
 /* Global styles for the CV application */
+:root {
+  --ink: #333;
+  --muted: #666;
+  --accent: #333;
+  --link: #0066cc;
+  --tint: #f0f0f0;
+  --rule: #ddd;
+  --serif: 'Source Serif 4', Georgia, serif;
+  --sans: 'Source Sans 3', 'Segoe UI', Arial, sans-serif;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+/* The reset above removes list indentation; components set their own. */
+ul {
+  list-style-position: outside;
+}
+
 body {
-  font-family: 'Arial', sans-serif;
-  line-height: 1.6;
-  color: #333;
+  font-family: var(--sans);
+  color: var(--ink);
 }
 
 /* Print styles for A4 paper */
 @page {
   size: A4;
   margin: 0;
-  padding: 0;
 }
 
 @media print {
-  html, body {
-    background: white;
+  html,
+  body {
     width: 210mm;
-    height: 297mm;
-    margin: 0;
-    padding: 0;
-    background-color: white;
+    background: white;
   }
 
   body {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-
-  /* Force the CV to use minimal padding when printing */
-  .cv-wrapper {
-    padding: 3mm 3mm !important;
-    margin: 0 !important;
-  }
-
-  .print-button {
-    display: none;
-  }
-}
-
-/* Mobile device optimizations */
-@media only screen and (max-width: 1023px) {
-  html, body {
-    min-width: 1024px; /* Force minimum width */
-    overflow-x: auto; /* Allow horizontal scrolling if needed */
-  }
-
-  body {
-    zoom: 0.75; /* Scale down for better fit on small screens */
-  }
-
-  .cv-wrapper {
-    transform-origin: top left; /* Scale from top left */
-    transform: scale(0.75); /* Scale down for mobile */
-    width: 133.33%; /* Compensate for scale to maintain proportions */
-  }
-
-  /* Add a message for mobile users */
-  body::before {
-    display: block;
-    text-align: center;
-    padding: 10px;
-    background-color: #f8f9fa;
-    color: #333;
-    font-weight: bold;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }

@@ -1,36 +1,25 @@
 import React from 'react';
 import styled from 'styled-components';
 
-// A4 paper dimensions: 210mm × 297mm
-const CVWrapper = styled.div`
+// One A4 sheet: 210mm x 297mm. Screen and print share the same padding so the
+// preview matches the printed page.
+const Page = styled.main`
   width: 210mm;
   min-height: 297mm;
-  margin: 0 auto;
+  padding: 9mm 13mm;
   background: white;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-  padding: 8mm 10mm; /* Further reduced padding on all sides to maximize space */
-  box-sizing: border-box;
-  font-family: 'Arial', sans-serif;
-  position: relative;
-  font-size: 0.95em; /* Slightly smaller font size to fit more content */
+  box-shadow: 0 1px 8px rgba(31, 35, 48, 0.18);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.35;
 
   @media print {
+    min-height: 296mm;
     box-shadow: none;
-    margin: 0;
-    width: 210mm;
-    min-height: 297mm;
-    background: white;
-    background-color: white;
-    padding: 3mm 3mm; /* Minimal padding for printing */
   }
 `;
 
-const CVContainer = ({ children }) => {
-  return (
-    <CVWrapper className="cv-wrapper">
-      {children}
-    </CVWrapper>
-  );
-};
+const CVContainer = ({ children }) => <Page className="cv-wrapper">{children}</Page>;
 
 export default CVContainer;

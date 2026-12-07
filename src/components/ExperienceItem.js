@@ -1,135 +1,119 @@
 import React from 'react';
 import styled from 'styled-components';
 
-const ItemContainer = styled.div`
-  margin-bottom: 9px;
+const ItemContainer = styled.article`
+  margin-bottom: 8px;
+  break-inside: avoid;
+`;
+
+const TitleRow = styled.div`
   display: flex;
-  flex-direction: row;
+  justify-content: space-between;
+  align-items: baseline;
   gap: 16px;
 `;
 
-const LeftColumn = styled.div`
-  flex: 0 0 30%;
+const Title = styled.h3`
+  font-family: var(--serif);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--ink);
 `;
 
-const RightColumn = styled.div`
-  flex: 1;
-`;
-
-const Company = styled.h4`
-  font-size: 14px;
-  margin: 0 0 2px 0;
-  color: #222;
-  font-weight: bold;
-`;
-
-const Position = styled.div`
+const Tagline = styled.span`
+  font-family: var(--sans);
   font-size: 13px;
-  margin: 0 0 2px 0;
-  font-weight: 600;
+  font-weight: 400;
+  margin-left: 10px;
 `;
 
 const Period = styled.div`
-  font-size: 11.5px;
-  color: #666;
-  font-style: italic;
-  margin-bottom: 2px;
-  display: inline-block;
-`;
-
-const Description = styled.div`
   font-size: 12px;
-  color: #333;
-  line-height: 1.28;
-  margin-bottom: 3px;
+  color: var(--muted);
+  white-space: nowrap;
 `;
 
-const GithubLink = styled.a`
-  font-size: 10px;
-  color: #0066cc;
-  text-decoration: none;
-  display: inline;
+const MetaRow = styled.div`
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12.5px;
+`;
 
-  &:hover {
-    text-decoration: underline;
+const Position = styled.div`
+  font-weight: 600;
+`;
+
+const Links = styled.div`
+  display: flex;
+  gap: 12px;
+
+  a {
+    color: var(--link);
+    text-underline-offset: 2px;
   }
 `;
 
-const TechnologiesLeft = styled.div`
-  font-size: 10px;
-  color: #555;
-  font-style: italic;
-  margin-top: 3px;
-  line-height: 1.25;
-`;
+const ProblemSolution = styled.dl`
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  gap: 2px 8px;
+  margin: 4px 0 3px;
+  padding: 5px 10px;
+  background: var(--tint);
+  border-left: 3px solid var(--accent);
 
-const GithubLinks = styled.div`
-  margin-top: 3px;
-  font-size: 10px;
-  line-height: 1.25;
+  dt {
+    font-weight: 700;
+  }
 `;
 
 const BulletList = styled.ul`
-  margin: 2px 0 0 0;
   padding-left: 16px;
 `;
 
-const BulletItem = styled.li`
-  margin-bottom: 1px;
-  font-size: 12px;
-  line-height: 1.28;
-`;
-
-const ExperienceItem = ({ company, position, period, description, responsibilities, technologies, github, githubLinks }) => {
-  const createMarkup = (text) => {
-    if (!text) return { __html: '' };
-    const urlRegex = /(https?:\/\/[^\s]+)/g;
-    const htmlContent = text.replace(urlRegex, url =>
-      `<a href="${url}" target="_blank" rel="noopener noreferrer" style="color: #0066cc; text-decoration: none;">${url}</a>`
-    );
-
-    return { __html: htmlContent };
-  };
-
-  return (
-    <ItemContainer>
-      <LeftColumn>
-        <Company>{company}</Company>
-        <Position>{position}</Position>
-        <Period>{period}</Period>
-        {githubLinks && githubLinks.length > 0 ? (
-          <GithubLinks>
-            <span style={{ fontWeight: 'bold' }}>GitHub:</span>{' '}
-            {githubLinks.map((link, index) => (
-              <React.Fragment key={link.url}>
-                <GithubLink href={link.url} target="_blank" rel="noopener noreferrer">
-                  {link.label}
-                </GithubLink>
-                {index < githubLinks.length - 1 ? ' | ' : ''}
-              </React.Fragment>
-            ))}
-          </GithubLinks>
-        ) : github ? (
-          <GithubLink href={github} target="_blank" rel="noopener noreferrer" style={{ marginTop: '4px' }}>
-            <strong>GitHub:</strong> {github}
-          </GithubLink>
-        ) : null}
-        {technologies && (
-          <TechnologiesLeft><strong>Tech:</strong> {technologies}</TechnologiesLeft>
-        )}
-      </LeftColumn>
-      <RightColumn>
-        {description && <Description dangerouslySetInnerHTML={createMarkup(description)} />}
-        {responsibilities && responsibilities.length > 0 && (
-          <BulletList>
-            {responsibilities.map((responsibility, index) => (
-              <BulletItem key={index}>{responsibility}</BulletItem>
-            ))}
-          </BulletList>
-        )}
-      </RightColumn>
-    </ItemContainer>
-  );
-};
+const ExperienceItem = ({
+  name,
+  tagline,
+  position,
+  period,
+  links = [],
+  problem,
+  solution,
+  highlights = []
+}) => (
+  <ItemContainer>
+    <TitleRow>
+      <Title>
+        {name}
+        <Tagline>{tagline}</Tagline>
+      </Title>
+      <Period>{period}</Period>
+    </TitleRow>
+    <MetaRow>
+      <Position>{position}</Position>
+      <Links>
+        {links.map((link) => (
+          <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">
+            {link.label}
+          </a>
+        ))}
+      </Links>
+    </MetaRow>
+    <ProblemSolution>
+      <dt>Problem</dt>
+      <dd>{problem}</dd>
+      <dt>Solution</dt>
+      <dd>{solution}</dd>
+    </ProblemSolution>
+    <BulletList>
+      {highlights.map((item) => (
+        <li key={item.label}>
+          <strong>{item.label}:</strong> {item.text}
+        </li>
+      ))}
+    </BulletList>
+  </ItemContainer>
+);
 
 export default ExperienceItem;

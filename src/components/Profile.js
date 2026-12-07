@@ -1,45 +1,11 @@
 import React from 'react';
 import styled from 'styled-components';
 
-const ProfileContainer = styled.div`
-  margin-bottom: 6px;
-`;
-
 const Summary = styled.p`
-  font-size: 12px;
-  line-height: 1.3;
-  margin: 0;
-  color: #333;
-  text-align: justify;
+  font-size: 13.5px;
+  margin-bottom: 8px;
 `;
 
-const HighlightsList = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-`;
-
-const HighlightItem = styled.span`
-  background-color: #f0f0f0;
-  padding: 2px 8px;
-  border-radius: 10px;
-  font-size: 11px;
-  color: #333;
-`;
-
-const Profile = ({ summary, highlights }) => {
-  return (
-    <ProfileContainer>
-      <Summary>{summary}</Summary>
-      {highlights && highlights.length > 0 && (
-        <HighlightsList>
-          {highlights.map((highlight, index) => (
-            <HighlightItem key={index}>{highlight}</HighlightItem>
-          ))}
-        </HighlightsList>
-      )}
-    </ProfileContainer>
-  );
-};
+const Profile = ({ summary }) => <Summary>{summary}</Summary>;
 
 export default Profile;

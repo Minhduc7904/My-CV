@@ -1,47 +1,50 @@
 import React from 'react';
 import styled from 'styled-components';
 
-const HeaderContainer = styled.div`
-  margin-bottom: 14px;
-  border-bottom: 1px solid #333;
-  padding-bottom: 10px;
+const HeaderContainer = styled.header`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--accent);
 `;
 
-const NameRow = styled.div`
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 5px;
+const Identity = styled.div`
+  flex: 1;
 `;
 
 const Name = styled.h1`
-  font-size: 26px;
-  margin: 0;
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
   color: #222;
 `;
 
 const JobTitle = styled.div`
   font-size: 16px;
-  color: #333;
   font-weight: 600;
-  white-space: nowrap;
+  color: var(--accent);
+  margin: 1px 0 7px;
 `;
 
 const ContactInfo = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 12px;
-  font-size: 10.5px;
-  line-height: 1.35;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  gap: 2px 36px;
+  font-size: 12.5px;
+  white-space: nowrap;
 `;
 
-const ContactItem = styled.div`
-  color: #333;
+const ContactLabel = styled.span`
+  color: var(--muted);
 `;
 
 const ContactLink = styled.a`
-  color: #0066cc;
+  color: var(--link);
   text-decoration: none;
 
   &:hover {
@@ -49,39 +52,45 @@ const ContactLink = styled.a`
   }
 `;
 
-const externalUrl = (value) => {
-  if (!value) return '';
-  return value.startsWith('http') ? value : `https://${value}`;
-};
+// The source photo is square; keep the frame square so nothing is cropped.
+const Photo = styled.img`
+  flex: 0 0 32mm;
+  width: 32mm;
+  height: 32mm;
+`;
 
-const Header = ({ name, title, email, phone, dateOfBirth, location, github, linkedin, portfolio }) => {
+const externalUrl = (value) => (value.startsWith('http') ? value : `https://${value}`);
+
+const Header = ({ name, title, email, phone, dateOfBirth, location, github, linkedin, portfolio, avatar }) => {
+  const contacts = [
+    { label: 'Email', value: email, href: `mailto:${email}` },
+    { label: 'GitHub', value: github, href: github && externalUrl(github) },
+    { label: 'Phone', value: phone, href: `tel:${phone}` },
+    { label: 'Portfolio', value: portfolio, href: portfolio && externalUrl(portfolio) },
+    { label: 'DOB', value: dateOfBirth },
+    { label: 'Location', value: location },
+    { label: 'LinkedIn', value: linkedin, href: linkedin && externalUrl(linkedin) }
+  ].filter((contact) => contact.value);
+
   return (
     <HeaderContainer>
-      <NameRow>
+      <Identity>
         <Name>{name}</Name>
         <JobTitle>{title}</JobTitle>
-      </NameRow>
-      <ContactInfo>
-        {email && <ContactItem>Email: {email}</ContactItem>}
-        {phone && <ContactItem>Phone: {phone}</ContactItem>}
-        {dateOfBirth && <ContactItem>DOB: {dateOfBirth}</ContactItem>}
-        {github && (
-          <ContactItem>
-            GitHub: <ContactLink href={externalUrl(github)} target="_blank" rel="noopener noreferrer">{github}</ContactLink>
-          </ContactItem>
-        )}
-        {linkedin && (
-          <ContactItem>
-            LinkedIn: <ContactLink href={externalUrl(linkedin)} target="_blank" rel="noopener noreferrer">{linkedin}</ContactLink>
-          </ContactItem>
-        )}
-        {portfolio && (
-          <ContactItem>
-            Portfolio: <ContactLink href={externalUrl(portfolio)} target="_blank" rel="noopener noreferrer">{portfolio}</ContactLink>
-          </ContactItem>
-        )}
-        {location && <ContactItem>Location: {location}</ContactItem>}
-      </ContactInfo>
+        <ContactInfo>
+          {contacts.map(({ label, value, href }) => (
+            <div key={label}>
+              <ContactLabel>{label}:</ContactLabel>{' '}
+              {href ? (
+                <ContactLink href={href} target="_blank" rel="noopener noreferrer">{value}</ContactLink>
+              ) : value}
+            </div>
+          ))}
+        </ContactInfo>
+      </Identity>
+      {avatar && (
+        <Photo src={`${process.env.PUBLIC_URL}/${avatar}`} alt={`Portrait of ${name}`} />
+      )}
     </HeaderContainer>
   );
 };
